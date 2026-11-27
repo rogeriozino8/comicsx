@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[TÍTULO DA HQ] - Sua HQ Incrível</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Impact&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amarelo: #FFD60A;
+            --amarelo-escuro: #F5C400;
+            --preto: #1A1A1A;
+            --creme: #FFF3E0;
+            --branco: #FFFFFF;
+            --vermelho: #D32F2F;
+            --vermelho-escuro: #B71C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--creme);
+            color: var(--preto);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .comic-font {
+            font-family: 'Bangers', cursive;
+            text-transform: uppercase;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--amarelo);
+            border-bottom: 8px solid var(--preto);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--preto);
+            font-weight: bold;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        nav a:hover {
+            border-bottom: 2px solid var(--preto);
+        }
+
+        .btn-comprar-header {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 4px solid var(--preto);
+            transition: all 0.3s;
+        }
+
+        .btn-comprar-header:hover {
+            background-color: var(--branco);
+            color: var(--preto);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--creme);
+            padding: 60px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+            border-bottom: 8px solid var(--preto);
+        }
+
+        .hero-conteudo {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .badge-edicao {
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 8px 16px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 4px solid var(--preto);
+            display: inline-block;
+            margin-bottom: 20px;
+            transform: rotate(-3deg);
+        }
+
+        h1.titulo-hq {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            line-height: 1;
+            text-shadow: 4px 4px 0px var(--preto);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .cta-hero {
+            background-color: var(--vermelho-escuro);
+            color: var(--branco);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: 4px solid var(--preto);
+            display: inline-block;
+            margin-right: 15px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .cta-hero:hover {
+            background-color: var(--vermelho);
+            transform: translateY(-3px);
+            box-shadow: 6px 6px 0px var(--preto);
+        }
+
+        .cta-preview {
+            color: var(--preto);
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .detalhes-hq {
+            margin-top: 30px;
+            font-size: 1rem;
+        }
+
+        .cover-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cover-comic {
+            width: 100%;
+            max-width: 400px;
+            border: 8px solid var(--preto);
+            box-shadow: 15px 15px 0px var(--amarelo);
+            background-color: var(--amarelo);
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .cover-dots {
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--preto) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-label {
+            background-color: var(--branco);
+            border: 4px solid var(--preto);
+            padding: 15px 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 5px 5px 0px var(--preto);
+        }
+
+        /* Seção História */
+        .secao-historia {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 60px 40px;
+            border-bottom: 8px solid var(--amarelo);
+        }
+
+        .secao-historia h2 {
+            color: var(--amarelo);
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px var(--preto);
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .sinopse {
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        .personagens {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card-personagem,
+        .card-cenario {
+            background-color: transparent;
+            border: 4px solid var(--amarelo);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-personagem h3,
+        .card-cenario h3 {
+            color: var(--amarelo);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-cenario {
+            grid-column: span 2;
+        }
+
+        /* Seção Prévia */
+        .secao-previa {
+            background-color: var(--creme);
+            padding: 60px 40px;
+            border-bottom: 8px solid var(--preto);
+        }
+
+        .secao-previa h2 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0px var(--preto);
+        }
+
+        .paginas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .pagina-preview {
+            background-color: var(--branco);
+            border: 8px solid var(--preto);
+            box-shadow: 10px 10px 0px var(--preto);
+            aspect-ratio: 3/4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--preto);
+        }
+
+        /* Seção Autor */
+        .secao-autor {
+            background-color: var(--amarelo);
+            padding: 60px 40px;
+            border-bottom: 8px solid var(--preto);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .foto-autor {
+            width: 180px;
+            height: 180px;
+            border: 5px solid var(--preto);
+            border-radius: 50%;
+            background-color: var(--creme);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--preto);
+            flex-shrink: 0;
+        }
+
+        .autor-info h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px var(--preto);
+        }
+
+        .autor-bio {
+            font-size: 1rem;
+            max-width: 600px;
+        }
+
+        /* Seção Compra */
+        .secao-compra {
+            background-color: var(--creme);
+            padding: 60px 40px;
+            border-bottom: 8px solid var(--vermelho);
+        }
+
+        .card-compra {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--branco);
+            border: 8px solid var(--preto);
+            box-shadow: 15px 15px 0px var(--vermelho);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-compra::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 8px solid var(--vermelho);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .compra-texto {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .compra-texto h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .preco {
+            font-size: 3.5rem;
+            color: var(--vermelho-escuro);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px var(--preto);
+        }
+
+        .formatos {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .formato {
+            border: 3px solid var(--preto);
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            max-width: 300px;
+            background-color: var(--branco);
+        }
+
+        .formato-titulo {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .formato-detalhes {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .btn-comprar-agora {
+            background-color: var(--preto);
+            color: var(--amarelo);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: 4px solid var(--preto);
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            text-align: center;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-comprar-agora:hover {
+            background-color: var(--amarelo);
+            color: var(--preto);
+            transform: translateY(-3px);
+            box-shadow: 6px 6px 0px var(--preto);
+        }
+
+        .pagamento-entrega {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--preto);
+            color: var(--branco);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--amarelo);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+                flex-direction: column;
+            }
+
+            h1.titulo-hq {
+                font-size: 3.5rem;
+            }
+
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .personagens {
+                grid-template-columns: 1fr;
+            }
+
+            .card-cenario {
+                grid-column: span 1;
+            }
+
+            .paginas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .secao-autor {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .formatos {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .formato {
+                max-width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1.titulo-hq {
+                font-size: 2.5rem;
+            }
+
+            .cover-comic {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">[TÍTULO DA HQ]</div>
+        <nav>
+            <ul>
+                <li><a href="#historia">A história</a></li>
+                <li><a href="#previa">Prévia</a></li>
+                <li><a href="#autor">O autor</a></li>
+                <li><a href="#comprar" class="btn-comprar-header">Comprar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="topo">
+        <div class="hero-conteudo">
+            <div class="badge-edicao">PRIMEIRA EDIÇÃO</div>
+            <h1 class="titulo-hq">[TÍTULO DA HQ]</h1>
+            <p class="tagline">[UMA FRASE QUE RESUMA A HISTÓRIA E O CLIMA DA HQ]</p>
+            <a href="#comprar" class="cta-hero">Quero a minha HQ</a>
+            <a href="#previa" class="cta-preview">Ler uma prévia</a>
+            <div class="detalhes-hq">
+                [Nº] páginas · [FORMATO] · por [SEU NOME]
+            </div>
+        </div>
+        <div class="cover-container">
+            <div class="cover-comic">
+                <div class="cover-dots">
+                    <div class="cover-label">CAPA DA HQ AQUI</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção História -->
+    <section class="secao-historia" id="historia">
+        <div class="historia-grid">
+            <div class="sinopse">
+                <h2>A história</h2>
+                <p>[SINOPSE EM 3 A 4 LINHAS, SEM REVELAR O FINAL]</p>
+            </div>
+            <div class="personagens">
+                <div class="card-personagem">
+                    <h3>[PERSONAGEM 1]</h3>
+                    <p>[Uma linha sobre ele/ela]</p>
+                </div>
+                <div class="card-personagem">
+                    <h3>[PERSONAGEM 2]</h3>
+                    <p>[Uma linha sobre ele/ela]</p>
+                </div>
+                <div class="card-cenario">
+                    <h3>[CENÁRIO]</h3>
+                    <p>[Uma linha sobre o mundo da HQ]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Prévia -->
+    <section class="secao-previa" id="previa">
+        <h2>Espie por dentro</h2>
+        <div class="paginas-grid">
+            <div class="pagina-preview">PÁGINA [Nº]</div>
+            <div class="pagina-preview">PÁGINA [Nº]</div>
+            <div class="pagina-preview">PÁGINA [Nº]</div>
+        </div>
+    </section>
+
+    <!-- Seção Autor -->
+    <section class="secao-autor" id="autor">
+        <div class="foto-autor">FOTO DO AUTOR</div>
+        <div class="autor-info">
+            <h2>[SEU NOME]</h2>
+            <p class="autor-bio">[2 A 3 LINHAS: QUEM É, DE ONDE É E POR QUE FEZ ESTA HQ]</p>
+        </div>
+    </section>
+
+    <!-- Seção Compra -->
+    <section class="secao-compra" id="comprar">
+        <div class="card-compra">
+            <div class="compra-texto">
+                <h2>Leve a sua</h2>
+                <div class="preco">[PREÇO] Kz</div>
+            </div>
+            <div class="formatos">
+                <div class="formato">
+                    <div class="formato-titulo">Edição impressa</div>
+                    <div class="formato-detalhes">[DETALHES DA ENTREGA]</div>
+                </div>
+                <div class="formato">
+                    <div class="formato-titulo">Versão digital</div>
+                    <div class="formato-detalhes">[DETALHES DO ARQUIVO]</div>
+                </div>
+            </div>
+            <a href="#" class="btn-comprar-agora">Comprar agora</a>
+            <div class="pagamento-entrega">
+                Pagamento: [FORMAS DE PAGAMENTO] · Entregas: [ZONAS DE ENTREGA]
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 [SEU NOME] · Todos os direitos reservados</p>
+        <div class="social-links">
+            <a href="#">[INSTAGRAM]</a> · 
+            <a href="#">[WHATSAPP]</a> · 
+            <a href="#">[E-MAIL]</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
